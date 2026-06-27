@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import logging
 import os
-from typing import Optional
 
 import mlflow
 from agents import Agent, RunConfig, Runner, function_tool
@@ -62,7 +61,7 @@ def _build_agent() -> Agent:
 
 
 # Module-level singleton — instantiated lazily on first use.
-_agent: Optional[Agent] = None
+_agent: Agent | None = None
 
 
 def _get_agent() -> Agent:

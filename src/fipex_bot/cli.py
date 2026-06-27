@@ -51,8 +51,7 @@ def _cmd_db_populate(args: argparse.Namespace) -> None:
     dataset_name: str | None = args.dataset or os.environ.get("FIPEX_DATASET_NAME")
     if not dataset_name:
         logger.error(
-            "Dataset name is required. "
-            "Provide --dataset or set FIPEX_DATASET_NAME env var."
+            "Dataset name is required. Provide --dataset or set FIPEX_DATASET_NAME env var."
         )
         sys.exit(1)
 
@@ -81,8 +80,6 @@ def _cmd_bot_start(args: argparse.Namespace) -> None:  # noqa: ARG001
 async def _run_bot() -> None:
     import mlflow
     from telegram.ext import Application, CommandHandler, MessageHandler, filters
-
-    from fipex_bot.agent import run_agent
 
     token = os.environ["TELEGRAM_BOT_TOKEN"]
     tracking_uri = os.environ.get("MLFLOW_TRACKING_URI", "http://localhost:5000")

@@ -1,0 +1,52 @@
+# Python artifacts
+__pycache__/
+*.py[oc]
+*.egg-info/
+.venv/
+venv/
+
+# Build / distribution
+build/
+dist/
+wheels/
+
+# Environment / secrets
+.env
+.env.*
+
+# Local data (large Arrow/Parquet datasets — not needed in image)
+data/
+
+# Test and coverage artifacts
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Session databases
+*.db
+*.db-shm
+*.db-wal
+
+# VCS
+.git/
+.gitignore
+
+# CI / editor artifacts
+.github/
+.vscode/
+.idea/
+*.excalidraw
+
+# Logs
+*.log
+logs/
+
+# Spec / docs (not needed at runtime)
+specs/
+docs/
+notebooks/
+helpers/
+
+# Docker build files (avoid recursive copy)
+Dockerfile*
+.dockerignore

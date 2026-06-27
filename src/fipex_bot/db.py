@@ -12,7 +12,7 @@ import csv
 import io
 import logging
 import os
-from typing import Generator, Optional
+from collections.abc import Generator
 
 import mlflow
 from mlflow.entities import SpanType
@@ -35,7 +35,7 @@ logger = logging.getLogger(__name__)
 # Engine
 # ---------------------------------------------------------------------------
 
-_engine: Optional[Engine] = None
+_engine: Engine | None = None
 
 
 def get_engine() -> Engine:
@@ -119,9 +119,7 @@ def create_schema() -> None:
 # ---------------------------------------------------------------------------
 
 
-def _iter_batches(
-    dataset_name: str, batch_size: int
-) -> Generator[list[dict], None, None]:
+def _iter_batches(dataset_name: str, batch_size: int) -> Generator[list[dict]]:
     """Yield batches of rows from the HuggingFace FIPE dataset."""
     from datasets import load_dataset  # imported here to keep top-level import light
 
@@ -153,7 +151,7 @@ def _batch_to_csv_buffer(batch: list[dict]) -> io.StringIO:
 
 @mlflow.trace(span_type=SpanType.TOOL, name="db.populate")
 def populate_database(
-    dataset_name: Optional[str] = None,
+    dataset_name: str | None = None,
     batch_size: int = 100_000,
     truncate: bool = False,
 ) -> int:
@@ -214,10 +212,10 @@ def populate_database(
 
 @mlflow.trace(span_type=SpanType.TOOL, name="db.get_vehicle_prices")
 def get_vehicle_prices(
-    brand: Optional[str] = None,
-    model: Optional[str] = None,
-    year: Optional[int] = None,
-    fipe_code: Optional[str] = None,
+    brand: str | None = None,
+    model: str | None = None,
+    year: int | None = None,
+    fipe_code: str | None = None,
     limit: int = 10,
 ) -> list[dict]:
     """Read-only query against the ``vehicles`` table.

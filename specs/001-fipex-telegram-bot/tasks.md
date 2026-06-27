@@ -102,8 +102,8 @@
 
 **Purpose**: Final formatting, verification, and code quality tasks
 
-- [ ] T019 [P] Run code formatting and style check using ruff in `pyproject.toml`
-- [ ] T020 Run quickstart validation scenarios to confirm end-to-end functionality in `specs/001-fipex-telegram-bot/quickstart.md`
+- [X] T019 [P] Run code formatting and style check using ruff in `pyproject.toml`
+- [X] T020 Run quickstart validation scenarios to confirm end-to-end functionality in `specs/001-fipex-telegram-bot/quickstart.md`
 
 ---
 

@@ -1,0 +1,29 @@
+# model_list:
+#   - model_name: gpt-4o
+#     litellm_params:
+#       model: "openai/gpt-4o"
+#       api_key: "os.environ/OPENAI_API_KEY"
+
+#   - model_name: claude-sonnet
+#     litellm_params:
+#       model: "anthropic/claude-3-5-sonnet-20241022"
+#       api_key: "os.environ/ANTHROPIC_API_KEY"
+
+#   - model_name: gemini-pro
+#     litellm_params:
+#       model: "gemini/gemini-2.0-flash-exp"
+#       api_key: "os.environ/GEMINI_API_KEY"
+model_list:
+  - model_name: nemotron
+    litellm_params:
+      model: "nvidia/nemotron-3-ultra-550b-a55b"
+      base_url: "https://integrate.api.nvidia.com/v1"
+      api_key: "os.environ/NVIDIA_API_KEY"
+      temperature: 1
+      top_p: 0.95
+      max_tokens: 16384
+      stream: true
+      extra_body:
+        chat_template_kwargs:
+          enable_thinking: true
+        reasoning_budget: 16384

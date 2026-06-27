@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "get_vehicle_prices",
+  "description": "Retrieve vehicle pricing details from the FIPE database based on search criteria (brand, model, year, or FIPE code). Only GET operations are allowed.",
+  "type": "object",
+  "properties": {
+    "brand": {
+      "type": "string",
+      "description": "The brand or manufacturer of the vehicle (e.g., 'Honda', 'Toyota')"
+    },
+    "model": {
+      "type": "string",
+      "description": "The specific vehicle model name (e.g., 'Civic', 'Corolla')"
+    },
+    "year": {
+      "type": "integer",
+      "description": "The model year of the vehicle (e.g., 2020)"
+    },
+    "fipe_code": {
+      "type": "string",
+      "description": "The unique 7-digit FIPE code (e.g., '002061-3')"
+    }
+  },
+  "required": [],
+  "response": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "properties": {
+        "tipo_veiculo": { "type": "string" },
+        "codigo_fipe": { "type": "string" },
+        "nome_modelo": { "type": "string" },
+        "nome_marca": { "type": "string" },
+        "nome_combustivel": { "type": "string" },
+        "sigla_combustivel": { "type": "string" },
+        "ano_modelo": { "type": "integer" },
+        "zero_km": { "type": "boolean" },
+        "valor_formatado": { "type": "string" },
+        "mes_referencia": { "type": "integer" },
+        "ano_referencia": { "type": "integer" }
+      }
+    }
+  }
+}

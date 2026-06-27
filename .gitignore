@@ -1,0 +1,45 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Local SQLite databases (sessions, etc.)
+*.db
+*.db-shm
+*.db-wal
+
+# Data files (large Arrow/Parquet datasets)
+data/
+
+# IDE & editor artifacts
+.vscode/
+.idea/
+*.excalidraw
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Coverage & test artifacts
+.coverage
+htmlcov/
+.pytest_cache/

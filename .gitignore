@@ -28,6 +28,9 @@ data/
 .idea/
 *.excalidraw
 
+# Notebooks
+notebooks/
+
 # Notebook checkpoints
 .ipynb_checkpoints/
 

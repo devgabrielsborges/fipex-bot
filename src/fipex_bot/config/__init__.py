@@ -67,6 +67,13 @@ class ConfigModelProvider(ModelProvider):
             api_key=_resolve_value(params.get("api_key")),
         )
 
+    def get_settings_for_model(self, model_name: str) -> ModelSettings:
+        params = self._config.get(model_name)
+        if params is None:
+            msg = f"Model '{model_name}' not found in models.yaml"
+            raise ValueError(msg)
+        return get_model_settings(params)
+
     @property
     def default_settings(self) -> ModelSettings:
         _, params = next(iter(self._config.items()))

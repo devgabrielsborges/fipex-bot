@@ -28,6 +28,23 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+MAX_MESSAGE_LENGTH = 4096
+
+
+def _split_message(text: str) -> list[str]:
+    chunks: list[str] = []
+    while len(text) > MAX_MESSAGE_LENGTH:
+        split_at = text.rfind("\n", 0, MAX_MESSAGE_LENGTH)
+        if split_at == -1:
+            split_at = text.rfind(" ", 0, MAX_MESSAGE_LENGTH)
+        if split_at == -1:
+            split_at = MAX_MESSAGE_LENGTH
+        chunks.append(text[:split_at])
+        text = text[split_at:].lstrip()
+    if text:
+        chunks.append(text)
+    return chunks
+
 
 # ---------------------------------------------------------------------------
 # DB sub-commands
@@ -152,7 +169,8 @@ async def _handle_message(update, context) -> None:  # noqa: ANN001
             "Por favor, tente novamente mais tarde."
         )
 
-    await update.message.reply_text(reply)
+    for chunk in _split_message(reply):
+        await update.message.reply_text(chunk)
 
 
 # ---------------------------------------------------------------------------

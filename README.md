@@ -34,6 +34,7 @@ SQLiteSession          MLflow Tracing
 ```
 
 **Stack:**
+
 - **Language**: Python ≥ 3.13
 - **Bot framework**: `python-telegram-bot`
 - **Agent**: `openai-agents` with LiteLLM backend (configurable model via `models.yaml`)
@@ -111,30 +112,30 @@ Commands:
 
 All configuration is driven by environment variables. Copy `.env.example` to `.env`:
 
-| Variable | Description | Example |
-|----------|-------------|---------|
-| `FIPEX_DB_URL` | PostgreSQL connection URL for FIPE data | `postgresql://fipex:fipex@localhost:5433/fipex` |
-| `FIPEX_DB_NAME` | FIPE database name (for Docker) | `fipex` |
-| `FIPEX_DB_USER` | FIPE database user | `fipex` |
-| `FIPEX_DB_PASSWORD` | FIPE database password | `fipex` |
-| `FIPEX_DB_PORT` | FIPE database host port | `5433` |
-| `TELEGRAM_BOT_TOKEN` | Bot token from [@BotFather](https://t.me/BotFather) | `123456:ABC...` |
-| `MLFLOW_TRACKING_URI` | MLflow server URL | `http://localhost:5000` |
-| `FIPEX_DATASET_NAME` | HuggingFace dataset identifier | `fipex/fipe-dataset` |
-| `FIPEX_SESSION_DB_PATH` | SQLite file path for session storage | `sessions.db` |
-| `FIPEX_MODEL_NAME` | Model name from `models.yaml` (optional) | `nemotron` |
-| `NVIDIA_API_KEY` | API key for the configured LLM | `nvapi-...` |
-| `POSTGRES_DB` | MLflow PostgreSQL database | `mlflow` |
-| `POSTGRES_USER` | MLflow PostgreSQL user | `mlflow` |
-| `POSTGRES_PASSWORD` | MLflow PostgreSQL password | `mlflow` |
-| `POSTGRES_PORT` | MLflow PostgreSQL internal port | `5432` |
-| `MINIO_ROOT_USER` | MinIO admin user | `minioadmin` |
-| `MINIO_ROOT_PASSWORD` | MinIO admin password | `minioadmin` |
-| `MINIO_PORT` | MinIO API port | `9070` |
-| `MINIO_CONSOLE_PORT` | MinIO console port | `9071` |
-| `MLFLOW_PORT` | MLflow server port | `5000` |
-| `MLFLOW_BUCKET` | S3 bucket name for MLflow artifacts | `mlflow` |
-| `MLFLOW_S3_ENDPOINT_URL` | MinIO S3 endpoint (internal) | `http://minio:9070` |
+| Variable                   | Description                                     | Example                                           |
+| -------------------------- | ----------------------------------------------- | ------------------------------------------------- |
+| `FIPEX_DB_URL`           | PostgreSQL connection URL for FIPE data         | `postgresql://fipex:fipex@localhost:5433/fipex` |
+| `FIPEX_DB_NAME`          | FIPE database name (for Docker)                 | `fipex`                                         |
+| `FIPEX_DB_USER`          | FIPE database user                              | `fipex`                                         |
+| `FIPEX_DB_PASSWORD`      | FIPE database password                          | `fipex`                                         |
+| `FIPEX_DB_PORT`          | FIPE database host port                         | `5433`                                          |
+| `TELEGRAM_BOT_TOKEN`     | Bot token from[@BotFather](https://t.me/BotFather) | `123456:ABC...`                                 |
+| `MLFLOW_TRACKING_URI`    | MLflow server URL                               | `http://localhost:5000`                         |
+| `FIPEX_DATASET_NAME`     | HuggingFace dataset identifier                  | `fipex/fipe-dataset`                            |
+| `FIPEX_SESSION_DB_PATH`  | SQLite file path for session storage            | `sessions.db`                                   |
+| `FIPEX_MODEL_NAME`       | Model name from`models.yaml` (optional)       | `nemotron`                                      |
+| `NVIDIA_API_KEY`         | API key for the configured LLM                  | `nvapi-...`                                     |
+| `POSTGRES_DB`            | MLflow PostgreSQL database                      | `mlflow`                                        |
+| `POSTGRES_USER`          | MLflow PostgreSQL user                          | `mlflow`                                        |
+| `POSTGRES_PASSWORD`      | MLflow PostgreSQL password                      | `mlflow`                                        |
+| `POSTGRES_PORT`          | MLflow PostgreSQL internal port                 | `5432`                                          |
+| `MINIO_ROOT_USER`        | MinIO admin user                                | `minioadmin`                                    |
+| `MINIO_ROOT_PASSWORD`    | MinIO admin password                            | `minioadmin`                                    |
+| `MINIO_PORT`             | MinIO API port                                  | `9070`                                          |
+| `MINIO_CONSOLE_PORT`     | MinIO console port                              | `9071`                                          |
+| `MLFLOW_PORT`            | MLflow server port                              | `5000`                                          |
+| `MLFLOW_BUCKET`          | S3 bucket name for MLflow artifacts             | `mlflow`                                        |
+| `MLFLOW_S3_ENDPOINT_URL` | MinIO S3 endpoint (internal)                    | `http://minio:9070`                             |
 
 ---
 
@@ -206,6 +207,7 @@ uv run pytest -v
 ## Observability
 
 Every conversation turn is traced in MLflow with:
+
 - Agent reasoning spans
 - `get_vehicle_prices` tool call spans (with DB query parameters)
 - Metadata tags: `mlflow.trace.user` and `mlflow.trace.session`
@@ -213,6 +215,7 @@ Every conversation turn is traced in MLflow with:
 Access the MLflow UI at `$MLFLOW_TRACKING_URI` (default: `http://localhost:5000`).
 
 Search traces by user:
+
 ```python
 import os, mlflow
 mlflow.set_tracking_uri(os.environ["MLFLOW_TRACKING_URI"])

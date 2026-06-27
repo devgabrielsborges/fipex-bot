@@ -19,11 +19,21 @@ model_list:
       model: "nvidia/nemotron-3-ultra-550b-a55b"
       base_url: "https://integrate.api.nvidia.com/v1"
       api_key: "os.environ/NVIDIA_API_KEY"
-      temperature: 1
+      temperature: 0
       top_p: 0.95
-      max_tokens: 16384
+      max_tokens: 4000
       stream: true
       extra_body:
         chat_template_kwargs:
           enable_thinking: true
-        reasoning_budget: 16384
+        reasoning_budget: 4000
+  
+  - model_name: gemini-2.5-flash
+    litellm_params:
+      model: gemini/gemini-3.1-flash-lite
+      api_key: os.environ/GEMINI_API_KEY
+      temperature: 0
+      top_p: 0.95
+      max_tokens: 8000
+      stream: true
+  

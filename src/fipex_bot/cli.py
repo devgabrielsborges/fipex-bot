@@ -86,7 +86,6 @@ def _cmd_bot_start(args: argparse.Namespace) -> None:  # noqa: ARG001
     tracking_uri = os.environ.get("MLFLOW_TRACKING_URI", "http://localhost:5000")
 
     mlflow.set_tracking_uri(tracking_uri)
-    mlflow.litellm.autolog()
 
     logger.info("Starting Fipex Telegram Bot…")
 

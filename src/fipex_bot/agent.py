@@ -22,6 +22,10 @@ from fipex_bot.db import get_vehicle_prices
 
 logger = logging.getLogger(__name__)
 
+# Trace every LLM call made through LiteLLM as child spans under the
+# conversation-level trace created by @mlflow.trace on run_agent.
+mlflow.litellm.autolog()
+
 # ---------------------------------------------------------------------------
 # Tool definition
 # ---------------------------------------------------------------------------
@@ -76,6 +80,7 @@ def _get_agent() -> Agent:
 # ---------------------------------------------------------------------------
 
 
+@mlflow.trace(span_type="AGENT", name="conversation")
 async def run_agent(
     user_input: str,
     session: SQLiteSession,
@@ -116,16 +121,7 @@ async def run_agent(
         run_config=run_config,
     )
 
-    # Tag the current MLflow trace with user/session metadata.
-    try:
-        mlflow.update_current_trace(
-            metadata={
-                "mlflow.trace.user": user_id,
-                "mlflow.trace.session": session.session_id,
-            }
-        )
-    except Exception:  # noqa: BLE001
-        # Tracing is best-effort; do not crash the bot on MLflow errors.
-        pass
+    mlflow.set_trace_tag("mlflow.trace.session", session.session_id)
+    mlflow.set_trace_tag("mlflow.trace.user", user_id)
 
     return str(result.final_output)

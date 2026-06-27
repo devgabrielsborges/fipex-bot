@@ -14,8 +14,6 @@ import logging
 import os
 from collections.abc import Generator
 
-import mlflow
-from mlflow.entities import SpanType
 from sqlalchemy import (
     BigInteger,
     Boolean,
@@ -66,7 +64,7 @@ vehicles_table = Table(
     Column("nome_marca", String(100), nullable=False),
     Column("nome_combustivel", String(50), nullable=False),
     Column("sigla_combustivel", String(10), nullable=False),
-    Column("ano_modelo", Integer, nullable=False),
+    Column("ano_modelo", Integer, nullable=True),
     Column("zero_km", Boolean, nullable=False),
     Column("valor_centavos", BigInteger, nullable=False),
     Column("valor_formatado", String(50), nullable=False),
@@ -149,7 +147,6 @@ def _batch_to_csv_buffer(batch: list[dict]) -> io.StringIO:
     return buf
 
 
-@mlflow.trace(span_type=SpanType.TOOL, name="db.populate")
 def populate_database(
     dataset_name: str | None = None,
     batch_size: int = 100_000,
@@ -210,7 +207,6 @@ def populate_database(
 # ---------------------------------------------------------------------------
 
 
-@mlflow.trace(span_type=SpanType.TOOL, name="db.get_vehicle_prices")
 def get_vehicle_prices(
     brand: str | None = None,
     model: str | None = None,

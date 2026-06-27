@@ -37,28 +37,24 @@ _db_tool = function_tool(get_vehicle_prices)
 # Agent definition
 # ---------------------------------------------------------------------------
 
-_AGENT_INSTRUCTIONS = """
-Você é o Fipex Bot, um assistente especializado em consultas de preços FIPE de veículos brasileiros.
 
-Quando o usuário perguntar sobre o preço de um veículo:
-1. Use a ferramenta `get_vehicle_prices` para buscar os dados no banco FIPE.
-2. Apresente os resultados de forma clara e amigável, incluindo: marca, modelo, ano, combustível e valor formatado (ex: R$ 45.900,00).
-3. Se houver múltiplos resultados, liste os mais relevantes (até 5).
-4. Se não encontrar resultados, informe educadamente e sugira refinar a busca.
+def _get_instructions() -> str:
+    """Load and render the agent prompt template from the MLflow Prompt Registry."""
+    from mlflow.genai import load_prompt
 
-Você entende contexto conversacional. Se o usuário fizer uma pergunta de acompanhamento como
-"E o modelo 2021?" ou "E a versão diesel?", use o contexto da pergunta anterior para completar os
-parâmetros de busca ausentes.
-
-Responda sempre em português brasileiro.
-""".strip()
+    prompt = load_prompt("fipex-agent-instructions", version=1)
+    return (
+        prompt.template.replace("{{tool_name}}", "get_vehicle_prices")
+        .replace("{{max_results}}", "5")
+        .replace("{{language}}", "português brasileiro")
+    )
 
 
 def _build_agent() -> Agent:
     """Construct the FIPE agent (stateless — created once per process)."""
     return Agent(
         name="FipexAgent",
-        instructions=_AGENT_INSTRUCTIONS,
+        instructions=_get_instructions(),
         tools=[_db_tool],
         model=os.environ.get("FIPEX_MODEL_NAME", "nemotron"),
     )

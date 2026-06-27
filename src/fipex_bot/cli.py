@@ -18,7 +18,6 @@ Commands
 from __future__ import annotations
 
 import argparse
-import asyncio
 import logging
 import os
 import sys
@@ -73,11 +72,13 @@ def _cmd_db_populate(args: argparse.Namespace) -> None:
 
 
 def _cmd_bot_start(args: argparse.Namespace) -> None:  # noqa: ARG001
-    """Start the Telegram bot in polling mode."""
-    asyncio.run(_run_bot())
+    """Start the Telegram bot in polling mode.
 
-
-async def _run_bot() -> None:
+    ``Application.run_polling()`` manages its own event loop internally —
+    it must be called from a *synchronous* context.  Wrapping it inside
+    ``asyncio.run()`` would create a second loop and cause a
+    ``RuntimeError: This event loop is already running`` crash.
+    """
     import mlflow
     from telegram.ext import Application, CommandHandler, MessageHandler, filters
 
@@ -95,7 +96,9 @@ async def _run_bot() -> None:
     app.add_handler(CommandHandler("help", _handle_help))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, _handle_message))
 
-    await app.run_polling()
+    # run_polling() is synchronous from the caller's perspective —
+    # PTB creates and drives its own event loop internally.
+    app.run_polling()
 
 
 async def _handle_start(update, context) -> None:  # noqa: ANN001

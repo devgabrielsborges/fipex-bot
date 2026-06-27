@@ -117,7 +117,9 @@ async def run_agent(
         run_config=run_config,
     )
 
-    mlflow.set_trace_tag("mlflow.trace.session", session.session_id)
-    mlflow.set_trace_tag("mlflow.trace.user", user_id)
+    mlflow.update_current_trace(
+        session_id=session.session_id,
+        user=user_id,
+    )
 
     return str(result.final_output)
